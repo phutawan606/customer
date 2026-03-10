@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>กีตาร์คอสเมติก - Smart & Stock System</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+        body { font-family: 'Kanit', sans-serif; margin: 0; padding: 0; background-color: #ffffff; color: #333; overflow-x: hidden; }
+        .hidden { display: none !important; }
+ 
+        .header-container { 
+            padding: 20px 40px; max-width: 1200px; margin: 20px auto; 
+            background: linear-gradient(90deg, #ff9eb5 0%, #fecfef 100%); 
+            border-radius: 25px; display: flex; justify-content: space-between; align-items: center; position: relative; 
+        }
+        .header-left h1 { margin: 0; font-size: 28px; color: #222; cursor: pointer; }
+        .header-left p { margin: 0 0 10px 0; font-size: 12px; color: #fff; }
+        .header-right { display: flex; gap: 15px; align-items: center; }
+ 
+        .search-wrapper { position: relative; width: 350px; }
+        .search-bar { 
+            width: 100%; padding: 12px 20px 12px 40px; border-radius: 30px; 
+            border: 1px solid #ddd; outline: none; font-family: 'Kanit', sans-serif; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); box-sizing: border-box; 
+        }
+        .search-icon { 
+            position: absolute; left: 15px; top: 50%; transform: translateY(-50%); 
+            width: 16px; height: 16px; fill: none; stroke: #999; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; 
+        }
+        .search-dropdown { 
+            position: absolute; top: 110%; left: 0; right: 0; background: #fff; 
+            border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-height: 250px; overflow-y: auto; z-index: 1000; border: 1px solid #f0f0f0; padding: 10px 0; 
+        }
+        .search-dropdown-item { padding: 12px 20px; font-size: 15px; cursor: pointer; color: #555; }
+        .search-dropdown-item:hover { background-color: #fff0f5; color: #ff4d85; }
+ 
+        .btn-outline { 
+            background: #fff; border: 1px solid #ddd; border-radius: 20px; 
+            padding: 8px 20px; font-family: 'Kanit', sans-serif; font-size: 14px; 
+            font-weight: 500; cursor: pointer; transition: 0.3s; color: #333;
+        }
+        .btn-outline:hover { background: #ffb3c6; color: #fff; border-color: #ffb3c6; }
+        .btn-dark { background: #4a4a4a; color: white; border: none; }
+        .btn-dark:hover { background: #333; }
+ 
+        .content-area { max-width: 1200px; margin: 0 auto 50px auto; padding: 0 20px; }
+ 
+        /* --- แก้ไข CSS สำหรับรูปหน้า Home --- */
+        .promo-row { 
+            display: flex; gap: 15px; margin-bottom: 15px; 
+            height: 280px;
+        }
+        .promo-box { 
+            border-radius: 10px; overflow: hidden; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .promo-box img { 
+            width: 100%; height: 100%; object-fit: cover; display: block; 
+        }
+        .promo-1 { flex: 1.2; } 
+        .promo-2 { flex: 2.5; }
+        .promo-3 { flex: 1; }
+
+        .promo-large { 
+            width: 100%; border-radius: 10px; overflow: hidden; 
+            position: relative; margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .promo-large img { 
+            width: 100%; display: block; object-fit: cover; max-height: 350px; 
+        }
+        .promo-label { 
+            position: absolute; top: 15px; left: 50%; transform: translateX(-50%); 
+            background: #fff; padding: 10px 25px; border-radius: 30px; font-size: 14px;
+            font-weight: 600; color: #333; box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+            white-space: nowrap; z-index: 2;
+        }
+        /* --------------------------------- */
+
+        .filter-pills { display: flex; gap: 10px; margin-bottom: 30px; }
+        .pill { 
+            padding: 6px 18px; border-radius: 20px; border: 1px solid #ddd; background: #fff; 
+            color: #555; font-family: 'Kanit', sans-serif; cursor: pointer; transition: 0.3s; font-size: 14px; 
+        }
+        .pill:hover, .pill.active { background-color: #ffb3c6; color: white; border-color: #ffb3c6; }
+ 
+        .section-title { font-size: 16px; font-weight: 600; margin-bottom: 20px; margin-top: 10px; color: #111;}
+ 
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 30px; margin-bottom: 40px;}
+ 
+        .product-card {
+            background-color: #fff; border-radius: 30px; position: relative; 
+            height: 340px; border: 1px solid #e0e0e0; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03); overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .card-img {
+            position: absolute; top: 50px; left: 50%; transform: translateX(-50%);
+            width: 70%; height: 160px; object-fit: contain; z-index: 1;
+        }
+        .qty-badge {
+            position: absolute; top: 15px; right: 15px; background: #fff; color: #111; font-size: 13px;
+            padding: 5px 15px; border-radius: 20px; font-weight: 600; border: 1px solid #ddd; z-index: 10;
+        }
+ 
+        .card-footer-bg {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 140px; 
+            background-color: #444444; border-top-right-radius: 90px; z-index: 2;
+        }
+ 
+        .card-content {
+            position: absolute; bottom: 20px; left: 20px; z-index: 3;
+            display: flex; flex-direction: column; align-items: flex-start;
+        }
+        .card-content .cat { font-size: 13px; color: #ff9eb5; font-weight: 500; margin-bottom: 3px; }
+        .card-content .title { font-size: 26px; font-weight: 500; color: #fff; line-height: 1.1; margin-bottom: 5px; }
+        .card-content .price { font-size: 28px; font-weight: 700; color: #ff9eb5; }
+ 
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); display: flex; justify-content: center; align-items: center; z-index: 2000; }
+        .modal-content { background-color: #fff; padding: 40px; border-radius: 25px; width: 700px; max-width: 90%; box-shadow: 0 10px 30px rgba(0,0,0,0.2); position: relative; }
+        .btn-close-modal { position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 24px; color: #aaa; cursor: pointer; padding: 0; }
+        .btn-close-modal:hover { color: #555; }
+        .detail-flex { display: flex; gap: 40px; align-items: stretch; }
+        .detail-img-container { flex: 1; display: flex; justify-content: center; align-items: center; }
+        .detail-img-container img { width: 100%; max-height: 350px; object-fit: contain; border-radius: 15px;}
+        .detail-info { flex: 1.2; display: flex; flex-direction: column; justify-content: center; }
+        .detail-cat { color: #ff4d85; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+        .detail-name { font-size: 28px; font-weight: bold; color: #222; margin: 0 0 5px 0; line-height: 1.2;}
+        .detail-sku { font-size: 13px; color: #888; margin-bottom: 20px; }
+        .detail-price-box { background-color: #ffeef5; border-radius: 20px; padding: 20px 25px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .detail-price-label { font-size: 13px; color: #777; margin-bottom: 5px;}
+        .detail-price-value { font-size: 26px; color: #ff4d85; font-weight: bold;}
+        .detail-stock-value { font-size: 20px; color: #333; font-weight: bold;}
+        .detail-exp { font-size: 15px; font-weight: 600; color: #222; margin-bottom: 20px;}
+        .detail-desc { font-size: 13px; color: #666; line-height: 1.6;}
+</style>
+</head>
+<body>
+ 
+    <header class="header-container">
+<div class="header-left">
+<h1 id="header-title" onclick="goHome()">กีตาร์คอสเมติก</h1>
+<p>Smart & Stock System</p>
+</div>
+<div class="header-right">
+<div class="search-wrapper">
+<svg class="search-icon" viewBox="0 0 24 24">
+<circle cx="11" cy="11" r="8"></circle>
+<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+</svg>
+<input type="text" id="search-input" class="search-bar" placeholder="พิมพ์ชื่อสินค้าแล้วกด Enter..." oninput="handleSearch(event)" onkeypress="handleEnter(event)">
+<div id="search-dropdown" class="search-dropdown hidden">
+</div>
+</div>
+<button class="btn-outline" id="btn-recommend" onclick="showRecommend()">แนะนำสินค้า</button>
+<button class="btn-outline btn-dark hidden" id="btn-back" onclick="goHome()">ย้อนกลับ</button>
+</div>
+</header>
+ 
+    <div class="content-area">
+        <div id="view-home">
+            <div class="promo-row">
+                <div class="promo-box promo-1">
+                    <img src="https://via.placeholder.com/300x280/ffe4e8/ffb3c6?text=My+Match" alt="Special Set My Match">
+                </div>
+                <div class="promo-box promo-2">
+                    <img src="https://via.placeholder.com/600x280/e0f7fa/00bcd4?text=Sale+50%25" alt="Sale 50%">
+                </div>
+                <div class="promo-box promo-3">
+                    <img src="https://via.placeholder.com/250x280/fff9c4/fbc02d?text=Buy+1+Get+1" alt="Buy 1 Get 1 Free">
+                </div>
+            </div>
+            <div class="promo-large">
+                <div class="promo-label">ตรวจสอบราคาสินค้าและโปรโมชั่นต่างๆ ของ กีตาร์คอสเมติกได้ที่นี่</div>
+                <img src="https://via.placeholder.com/1200x350/e8eaf6/3f51b5?text=NIVEA+PROMOTION" alt="NIVEA PROMOTION">
+            </div>
+        </div>
+        <div id="view-recommend" class="hidden">
+<div class="filter-pills" id="category-pills">
+<button class="pill active" onclick="filterCategory('แนะนำ', this)">แนะนำ</button>
+<button class="pill" onclick="filterCategory('เครื่องใช้ส่วนตัว', this)">ของใช้ทั่วไป</button>
+<button class="pill" onclick="filterCategory('เครื่องเขียน', this)">เครื่องเขียน</button>
+<button class="pill" onclick="filterCategory('เครื่องสำอาง', this)">เครื่องสำอาง</button>
+</div>
+ 
+            <div id="recommend-content">
+</div>
+</div>
+ 
+        <div id="view-search" class="hidden">
+<div style="font-size: 14px; color: #888; margin-bottom: 20px;" id="search-result-text">ผลการค้นหา</div>
+<div class="product-grid" id="search-results-grid">
+</div>
+</div>
+ 
+    </div>
+ 
+    <div id="productModal" class="modal-overlay hidden" onclick="closeModalOutside(event)">
+<div class="modal-content">
+<button class="btn-close-modal" onclick="closeModal()">✖</button>
+<div class="detail-flex">
+<div class="detail-img-container">
+<img id="modal-img" src="" alt="Product Image">
+</div>
+<div class="detail-info">
+<div class="detail-cat" id="modal-cat"></div>
+<h2 class="detail-name" id="modal-title"></h2>
+<div class="detail-sku" id="modal-sku"></div>
+<div class="detail-price-box">
+<div>
+<div class="detail-price-label">ราคาขาย</div>
+<div class="detail-price-value" id="modal-price"></div>
+</div>
+<div style="text-align: right;">
+<div class="detail-price-label">คงเหลือในสต็อก</div>
+<div class="detail-stock-value" id="modal-stock"></div>
+</div>
+</div>
+<div>
+<span style="font-size: 13px; color: #777; margin-right: 10px;">วันหมดอายุ:</span>
+<span class="detail-exp">31 ธ.ค. 2026</span>
+</div>
+<div class="detail-desc" style="margin-top: 20px;">
+                        สินค้านี้ถูกบันทึกและจัดการผ่านระบบ Smart & Stock เพื่อความแม่นยำในการตรวจนับ
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+    <script>
+        const productsDB = [
+            { name: 'สบู่ป้องกัน', cat: 'เครื่องใช้ส่วนตัว', price: '53.00', stock: 21, img: 'https://cdn-icons-png.flaticon.com/512/3055/3055375.png' },
+            { name: 'ครีมอาบน้ำ', cat: 'เครื่องใช้ส่วนตัว', price: '109.00', stock: 15, img: 'https://cdn-icons-png.flaticon.com/512/3055/3055416.png' },
+            { name: 'แปรงสีฟัน', cat: 'เครื่องใช้ส่วนตัว', price: '99.00', stock: 12, img: 'https://cdn-icons-png.flaticon.com/512/3055/3055341.png' },
+            { name: 'ยาสีฟัน', cat: 'เครื่องใช้ส่วนตัว', price: '120.00', stock: 10, img: 'https://cdn-icons-png.flaticon.com/512/3055/3055349.png' },
+            { name: 'โลชั่น NIVEA Extra', cat: 'เครื่องสำอาง', price: '199.00', stock: 35, img: 'https://cdn-icons-png.flaticon.com/512/3055/3055403.png' },
+            { name: 'สมุด', cat: 'เครื่องเขียน', price: '45.00', stock: 50, img: 'https://cdn-icons-png.flaticon.com/512/3131/3131604.png' }
+        ];
+ 
+        function goHome() {
+            document.getElementById('view-home').classList.remove('hidden');
+            document.getElementById('view-recommend').classList.add('hidden');
+            document.getElementById('view-search').classList.add('hidden');
+            document.getElementById('header-title').innerText = "กีตาร์คอสเมติก";
+            document.getElementById('btn-recommend').classList.remove('hidden');
+            document.getElementById('btn-back').classList.add('hidden');
+            document.getElementById('search-input').value = '';
+        }
+ 
+        function showRecommend() {
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-search').classList.add('hidden');
+            document.getElementById('view-recommend').classList.remove('hidden');
+            document.getElementById('header-title').innerText = "แนะนำสินค้า";
+            document.getElementById('btn-recommend').classList.add('hidden');
+            document.getElementById('btn-back').classList.remove('hidden');
+            renderProducts('แนะนำ');
+        }
+ 
+        function handleSearch(event) {
+            const val = event.target.value.trim().toLowerCase();
+            const dropdown = document.getElementById('search-dropdown');
+            dropdown.innerHTML = '';
+ 
+            if (val.length > 0) {
+                const matches = productsDB.filter(p => p.name.toLowerCase().includes(val));
+                if (matches.length > 0) {
+                    matches.forEach(p => {
+                        dropdown.innerHTML += `<div class="search-dropdown-item" onclick="performSearch('${p.name}')">${p.name}</div>`;
+                    });
+                } else {
+                    dropdown.innerHTML = `<div class="search-dropdown-item" style="color:#999;">ไม่พบสินค้า</div>`;
+                }
+                dropdown.classList.remove('hidden');
+            } else {
+                dropdown.classList.add('hidden');
+            }
+        }
+ 
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                performSearch(event.target.value.trim());
+            }
+        }
+ 
+        function performSearch(keyword) {
+            if(!keyword) return;
+            document.getElementById('search-input').value = keyword;
+            document.getElementById('search-dropdown').classList.add('hidden');
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-recommend').classList.add('hidden');
+            document.getElementById('view-search').classList.remove('hidden');
+            document.getElementById('header-title').innerText = "ผลการค้นหา";
+            document.getElementById('btn-recommend').classList.add('hidden');
+            document.getElementById('btn-back').classList.remove('hidden');
+            document.getElementById('search-result-text').innerText = `ผลการค้นหาสำหรับ : "${keyword}"`;
+ 
+            const results = productsDB.filter(p => p.name.includes(keyword) || p.cat.includes(keyword));
+            const grid = document.getElementById('search-results-grid');
+            grid.innerHTML = '';
+            results.forEach(p => grid.innerHTML += generateCardHTML(p));
+            if(results.length === 0) grid.innerHTML = `<div style="grid-column: 1 / -1; color:#888;">ไม่พบสินค้า</div>`;
+        }
+ 
+        function filterCategory(category, element) {
+            document.querySelectorAll('#category-pills .pill').forEach(btn => btn.classList.remove('active'));
+            if(element) element.classList.add('active');
+            else document.querySelector('#category-pills .pill:first-child').classList.add('active');
+            renderProducts(category);
+        }
+ 
+        function generateCardHTML(p) {
+            const safeName = p.name.replace(/'/g, "\\'");
+            return `
+<div class="product-card" onclick="openModal('SKU-1234', '${safeName}', '${p.cat}', '${p.price}', ${p.stock}, '${p.img}')">
+<img src="${p.img}" alt="${p.name}" class="card-img">
+<div class="qty-badge">${p.stock} ชิ้น</div>
+<div class="card-footer-bg"></div>
+<div class="card-content">
+<div class="cat">${p.cat}</div>
+<div class="title">${p.name}</div>
+<div class="price">฿${p.price}</div>
+</div>
+</div>
+            `;
+        }
+ 
+        function renderProducts(category) {
+            const container = document.getElementById('recommend-content');
+            container.innerHTML = '';
+ 
+            if (category === 'แนะนำ') {
+                const bestSellers = productsDB.filter(p => p.name === 'สบู่ป้องกัน' || p.name === 'ครีมอาบน้ำ');
+                const freqBought = productsDB.filter(p => p.name === 'แปรงสีฟัน' || p.name === 'ยาสีฟัน');
+ 
+                let html = `<div class="section-title">สินค้าขายดีประจำสัปดาห์</div><div class="product-grid">`;
+                bestSellers.forEach(p => html += generateCardHTML(p));
+                html += `</div><div class="section-title">สินค้าที่ขายร่วมกันบ่อย</div><div class="product-grid">`;
+                freqBought.forEach(p => html += generateCardHTML(p));
+                html += `</div>`;
+                container.innerHTML = html;
+ 
+            } else {
+                const filteredProducts = productsDB.filter(p => p.cat === category);
+                if (filteredProducts.length === 0) {
+                    container.innerHTML = `<div style="text-align: center; color: #888; padding: 40px;">ไม่พบสินค้าที่ตรงกับเงื่อนไข</div>`;
+                } else {
+                    let html = `<div class="product-grid">`;
+                    filteredProducts.forEach(p => html += generateCardHTML(p));
+                    html += `</div>`;
+                    container.innerHTML = html;
+                }
+            }
+        }
+ 
+        function openModal(id, name, cat, price, stock, img) {
+            document.getElementById('modal-img').src = img;
+            document.getElementById('modal-cat').innerText = cat;
+            document.getElementById('modal-title').innerText = name;
+            document.getElementById('modal-sku').innerText = `SKU: ${id}`;
+            document.getElementById('modal-price').innerText = `฿${price}`;
+            document.getElementById('modal-stock').innerText = `${stock} ชิ้น`;
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+ 
+        function closeModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+ 
+        function closeModalOutside(event) {
+            if (event.target.id === 'productModal') closeModal();
+        }
+ 
+        document.addEventListener('click', function(event) {
+            if (!event.target.classList.contains('search-bar')) {
+                document.getElementById('search-dropdown').classList.add('hidden');
+            }
+        });
+ 
+    </script>
+</body>
+</html>
